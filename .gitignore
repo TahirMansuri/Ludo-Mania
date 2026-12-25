@@ -5,3 +5,6 @@ look.py
 shot*.py
 full.py
 real.py
+!docs/*.jpg
+docs.py
+snd.py
