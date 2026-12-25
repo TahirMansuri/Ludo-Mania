@@ -3,7 +3,7 @@
 A 3D village ludo game for the browser: four players around a cot, a dice that tumbles in a brass plate, and neighbours who comment on every move. English, Marathi and Hindi.
 
 - Play against the computer, or 2 to 4 friends on one phone
-- Four tokens each, classic rules; the dice is the same for everyone
+- Four tokens each, classic rules; the dice is the same for everyone, and a six comes sooner when all your tokens are stuck inside
 - An unfinished game is kept on the device
 
 Developed by **Tahir Husen Najir Mansuri**.

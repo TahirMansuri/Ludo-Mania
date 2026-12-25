@@ -20,6 +20,10 @@ const Ludo = (() => {
   // उतरने पर कौन कटेगा: सुरक्षित ख़ाने पर कोई नहीं, और एक ही रंग की जोड़ी भी नहीं कटती
   const hits = (g, s, to) => { const r = ring(s, to); if (r < 0 || SAFE.has(r)) return []; const q = at(g, r).filter(x => x[0] !== s), n = {}; q.forEach(x => n[x[0]] = (n[x[0]] || 0) + 1); return q.filter(x => n[x[0]] === 1); };
   const pass = g => { g.six = 0; g.die = 0; const L = g.seats, k = L.indexOf(g.turn); for (let j = 1; j <= L.length; j++) { const s = L[(k + j) % L.length]; if (!done(g, s)) { g.turn = s; return; } } };
+  /* पासे का अंक। आम तौर पर छहों बराबर। पर जिसकी सारी गोटियाँ अंदर फँसी हों, उसे छक्का 10 में से 3 बार आता है,
+     और लगातार 7 बार न आए तो आठवीं बार पक्का। यह सबके लिए एक जैसा है, इंसान हो या कंप्यूटर। */
+  const LUCK = .3, WAIT = 7, stuck = (g, s = g.turn) => g.t[s].every(p => p < 0 || p === HOME) && g.t[s].some(p => p < 0);
+  const dice = (g, rnd = Math.random) => { const s = g.turn, dry = g.dry = g.dry || {}; if (!stuck(g)) { dry[s] = 0; return 1 + Math.floor(rnd() * 6); } if ((dry[s] || 0) >= WAIT || rnd() < LUCK) { dry[s] = 0; return 6; } dry[s] = (dry[s] || 0) + 1; return 1 + Math.floor(rnd() * 5); };
   // पासा: लौटाता है 'three' (लगातार तीसरा छक्का, बारी गई), 'none' (कोई चाल नहीं) या 'move'
   const roll = (g, d) => { g.die = d; g.rolls++; g.six = d === 6 ? g.six + 1 : 0; if (g.six === 3) return 'three'; return moves(g).length ? 'move' : 'none'; };
   // चाल: छक्का, गोटी काटना या मंज़िल पर पहुँचना, तीनों पर एक और बारी
@@ -30,6 +34,6 @@ const Ludo = (() => {
   const danger = (g, s, pos) => { const r = ring(s, pos); if (r < 0 || SAFE.has(r)) return 0; let k = 0; for (const o of g.seats) if (o !== s && !done(g, o)) g.t[o].forEach(p => { if (p >= LANE) return; for (let d = 1; d <= 12; d++) if (p >= 0 ? p + d < LANE && ring(o, p + d) === r : 0) k += d <= 6 ? 1 : .25; if (p < 0 && r === ring(o, 0)) k += .3; }); return k; };
   // कंप्यूटर की चाल: सबके लिए एक ही पासा और एक ही नियम, सिर्फ़ सोच
   const think = (g, rnd = Math.random) => { const s = g.turn, M = moves(g); let best = M[0], bv = -1e9; for (const i of M) { const p = g.t[s][i], to = target(p, g.die), c = hits(g, s, to); let v = 0; v += c.reduce((a, [o, j]) => a + 34 + g.t[o][j] * .9, 0); if (to === HOME) v += 42; else if (to >= LANE && p < LANE) v += 26; if (p < 0) v += 30 + (g.t[s].every(q => q < 0 || q === HOME) ? 20 : 0); const w = q => 6 + q * .62; v += danger(g, s, p) * w(p) * .8 - danger(g, s, to) * w(to) * .75; const r = ring(s, to); if (r >= 0 && SAFE.has(r)) v += 9; if (r >= 0 && g.t[s].some((q, j) => j !== i && q === to)) v += 8; if (p >= 0 && SAFE.has(ring(s, p))) v -= 5; v += to * .12 + rnd() * 7; if (v > bv) { bv = v; best = i; } } return best; };
-  return { HOME, LANE, SAFE, RING, ring, cell, fresh, done, at, target, moves, hits, roll, move, pass, left, score, danger, think };
+  return { HOME, LANE, SAFE, RING, ring, cell, fresh, done, at, target, moves, hits, stuck, dice, roll, move, pass, left, score, danger, think };
 })();
 if (typeof module !== 'undefined') module.exports = Ludo;
