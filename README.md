@@ -81,7 +81,7 @@ It plays 9,000 full matches and confirms that no colour has an advantage.
 
 Want a new joke? Add a line to `SAY` in `lines.js`. Changes are listed in [CHANGELOG.md](CHANGELOG.md) (in Hindi).
 
-## 👨‍💻 Developer
+## 👤 Developer
 
 <table><tr>
 <td><img src="dev.webp" alt="Tahir Husen Najir Mansuri" width="110"></td>
