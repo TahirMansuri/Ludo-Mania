@@ -8,3 +8,6 @@ real.py
 !docs/*.jpg
 docs.py
 snd.py
+!docs/*.png
+fr/
+docs[23].py
