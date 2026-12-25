@@ -13,7 +13,23 @@
 <img src="https://img.shields.io/badge/Languages-English%20•%20मराठी%20•%20हिंदी-2461c0?style=for-the-badge" alt="English, Marathi, Hindi">
 </p>
 
-<p align="center"><a href="#play">🎬 In action</a> &nbsp;•&nbsp; <a href="#features">✨ Features</a> &nbsp;•&nbsp; <a href="#rules">📜 Rules</a> &nbsp;•&nbsp; <a href="#run">🚀 Run it</a> &nbsp;•&nbsp; <a href="#code">🧩 Code</a> &nbsp;•&nbsp; <a href="#developer">👤 Developer</a></p>
+<p align="center"><a href="#developer">👤 Developer</a> &nbsp;•&nbsp; <a href="#play">🎬 In action</a> &nbsp;•&nbsp; <a href="#features">✨ Features</a> &nbsp;•&nbsp; <a href="#rules">📜 Rules</a> &nbsp;•&nbsp; <a href="#run">🚀 Run it</a> &nbsp;•&nbsp; <a href="#code">🧩 Code</a></p>
+
+<a name="developer"></a>
+<p align="center"><img src="docs/h-dev.png" alt="The developer" height="82"></p>
+
+<p align="center">
+<img src="dev.webp" alt="Tahir Husen Najir Mansuri" width="150"><br>
+<b>Tahir Husen Najir Mansuri</b><br>
+Lead System Engineer • Head of Department • Assistant Professor<br>
+📍 Shahada, Maharashtra, India
+</p>
+
+<p align="center">
+<a href="https://github.com/TahirMansuri"><img src="https://img.shields.io/badge/GitHub-TahirMansuri-4a1a0e?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
+<a href="https://play.cricketmania.workers.dev"><img src="https://img.shields.io/badge/Also%20play-Cricket%20Mania-1f6f73?style=for-the-badge" alt="Also play Cricket Mania"></a>
+<a href="https://github.com/TahirMansuri/shahada-ride"><img src="https://img.shields.io/badge/See%20also-Shahada%20Ride-c81e63?style=for-the-badge" alt="See also Shahada Ride"></a>
+</p>
 
 <a name="play"></a>
 <p align="center"><img src="docs/h-play.png" alt="See it in action" height="82"></p>
@@ -113,21 +129,6 @@ Then open **http://localhost:8000** 🎉
 😂 **Got a joke?** Add a line to `SAY` in `lines.js`. Changes are listed in [CHANGELOG.md](CHANGELOG.md) (in Hindi).
 
 <p align="center"><img src="docs/toran.png" alt="" width="100%"></p>
-
-<a name="developer"></a>
-<p align="center"><img src="docs/h-dev.png" alt="The developer" height="82"></p>
-
-<p align="center">
-<img src="dev.webp" alt="Tahir Husen Najir Mansuri" width="150"><br>
-<b>Tahir Husen Najir Mansuri</b><br>
-Lead System Engineer • Head of Department • Assistant Professor<br>
-📍 Shahada, Maharashtra, India
-</p>
-
-<p align="center">
-<a href="https://github.com/TahirMansuri"><img src="https://img.shields.io/badge/GitHub-TahirMansuri-4a1a0e?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
-<a href="https://play.cricketmania.workers.dev"><img src="https://img.shields.io/badge/Also%20play-Cricket%20Mania-1f6f73?style=for-the-badge" alt="Also play Cricket Mania"></a>
-</p>
 
 <p align="center"><sub>🙏 People models: Microsoft Rocketbox (MIT) • Font: Baloo 2 • 3D: Three.js</sub></p>
 
