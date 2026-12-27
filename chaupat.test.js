@@ -1,0 +1,9 @@
+// चलाएँ: node chaupat.test.js
+const C = require('./chaupat.js'), ok = (c, m) => { if (!c) { console.error('ग़लत:', m); process.exit(1); } };
+ok(C.PATH.length === 24 && new Set(C.PATH.map(String)).size === 24, 'रास्ता 24 अलग ख़ानों का'); for (let i = 1; i < 24; i++) ok(Math.abs(C.PATH[i][0] - C.PATH[i - 1][0]) + Math.abs(C.PATH[i][1] - C.PATH[i - 1][1]) === 1, 'हर क़दम पड़ोस में ' + i);
+ok([...C.SAFE].sort((a, b) => a - b).join() === '2,10,14,22', '× किनारों के बीच में');
+{ const g = C.fresh([0, 2]); g.t[0] = [3, 0, 0, 0]; g.t[2] = [13, 0, 0, 0]; const r = C.ring(2, 13); let p = [...Array(24).keys()].find(q => C.ring(0, q) === r); g.t[0][0] = p - 2; g.die = 2; const m = C.move(g, 0); ok(m.cut.length === 1 && g.t[2][0] === 0 && m.again && g.turn === 0, 'काटने पर सामने वाला शुरू से, और फिर बारी'); }
+{ const g = C.fresh([0, 1]); g.t[0] = [22, 24, 24, 24]; ok(C.roll(g, 8) === 'none' && (C.pass(g), g.turn === 0), '8 पर चाल न बने तब भी फिर से'); ok(C.roll(g, 3) === 'none' && (C.pass(g), g.turn === 1), '3 पर चाल न बने तो बारी गई'); }
+const play = (seats, fool) => { const g = C.fresh(seats); let n = 0; while (C.left(g).length > 1) { if (++n > 5000) ok(0, 'खेल अटका'); if (C.roll(g, C.dice(g)) === 'none') { C.pass(g); continue; } const M = C.moves(g); C.move(g, g.turn === fool ? M[Math.random() * M.length | 0] : C.think(g)); } return [g.rank[0], n]; };
+for (const L of [[0, 2], [0, 1, 2], [0, 1, 2, 3]]) { const w = {}, N = 3000; let n = 0; for (let i = 0; i < N; i++) { const [a, b] = play(L); w[a] = (w[a] || 0) + 1; n += b; } console.log(L.length, 'खिलाड़ी | जीत', L.map(s => (w[s] / N * 100).toFixed(1) + '%').join(' '), '| औसत फेंक', (n / N).toFixed(0)); }
+{ let w = 0; for (let i = 0; i < 2000; i++) w += play([0, 2], 2)[0] === 0; console.log('सोचने वाला बनाम बिना सोचे:', (w / 20).toFixed(1) + '%'); }

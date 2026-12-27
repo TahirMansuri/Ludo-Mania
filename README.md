@@ -4,7 +4,7 @@
 
 <h3 align="center">🎲 आओ बैठो! जो हारेगा, वो चाय बनाएगा! ☕</h3>
 
-<p align="center"><b>Village ludo in 3D, right in your browser.</b><br>Pull up a stool, roll the dice in a brass plate, and mind Ganpat Kaka's jokes.</p>
+<p align="center"><b>Village ludo and chaupat in 3D, right in your browser.</b><br>Pull up a stool, roll the dice in a brass plate, and mind Ganpat Kaka's jokes.</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/3D-Three.js-c8321f?style=for-the-badge&logo=threedotjs&logoColor=white" alt="3D with Three.js">
@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/Languages-English%20•%20मराठी%20•%20हिंदी-2461c0?style=for-the-badge" alt="English, Marathi, Hindi">
 </p>
 
-<p align="center"><a href="#developer">👤 Developer</a> &nbsp;•&nbsp; <a href="#play">🎬 In action</a> &nbsp;•&nbsp; <a href="#features">✨ Features</a> &nbsp;•&nbsp; <a href="#rules">📜 Rules</a> &nbsp;•&nbsp; <a href="#run">🚀 Run it</a> &nbsp;•&nbsp; <a href="#code">🧩 Code</a></p>
+<p align="center"><a href="#developer">👤 Developer</a> &nbsp;•&nbsp; <a href="#play">🎬 In action</a> &nbsp;•&nbsp; <a href="#features">✨ Features</a> &nbsp;•&nbsp; <a href="#chaupat">🐚 Chaupat</a> &nbsp;•&nbsp; <a href="#rules">📜 Rules</a> &nbsp;•&nbsp; <a href="#run">🚀 Run it</a> &nbsp;•&nbsp; <a href="#code">🧩 Code</a></p>
 
 <a name="developer"></a>
 <p align="center"><img src="docs/h-dev.png" alt="The developer" height="82"></p>
@@ -75,6 +75,23 @@ Send a neighbour's token back home...
 
 <p align="center">💾 <b>Continue later</b>, no account needed &nbsp;•&nbsp; ⏩ <b>2× speed</b> when you are in a hurry &nbsp;•&nbsp; 📱 <b>Phone or laptop</b>, upright or sideways</p>
 
+<a name="chaupat"></a>
+<p align="center"><img src="docs/h-chaupat.png" alt="Chaupat" height="74"></p>
+
+<p align="center"><b>The village game, drawn in chalk on the ground.</b><br>Sit cross-legged, throw four cowries and race a pebble to the middle.</p>
+
+<p align="center">
+<img src="docs/chaupat-menu.jpg" alt="Menu with Ludo and Chaupat, and pebble, tamarind seed, button and bangle tokens" width="31%">
+<img src="docs/chaupat-play.jpg" alt="A five by five chalk board, a mat with four cowries, Bandu and Kaka sitting on the ground" width="31%">
+<img src="docs/chaupat-night.jpg" alt="Chaupat by lantern light at Diwali" width="31%">
+</p>
+
+| 🐚 Open shells | 1 | 2 | 3 | 4 | none |
+|---|---|---|---|---|---|
+| **You move** | 1 | 2 | 3 | 4, throw again | **8**, throw again |
+
+Go round the outside, then round the inside, and finish on the × in the middle. Tokens on an × are safe.
+
 <a name="screenshots"></a>
 <p align="center"><img src="docs/h-screens.png" alt="Screenshots" height="82"></p>
 
@@ -120,6 +137,7 @@ Then open **http://localhost:8000** 🎉
 | File | What it holds |
 |---|---|
 | 📏 `rules.js` | The rules of ludo and how the computer thinks |
+| 🐚 `chaupat.js` | The same for chaupat |
 | 🎮 `game.js` | Board, tokens, dice, camera, turns and sound |
 | 🌳 `village.js` | The courtyard and everything in it |
 | 🪔 `festival.js` | Festival decorations and their dates |
