@@ -122,6 +122,7 @@ Then open **http://localhost:8000** 🎉
 | 📏 `rules.js` | The rules of ludo and how the computer thinks |
 | 🎮 `game.js` | Board, tokens, dice, camera, turns and sound |
 | 🌳 `village.js` | The courtyard and everything in it |
+| 🪔 `festival.js` | Festival decorations and their dates |
 | 💬 `lines.js` | Text in three languages and the funny lines |
 | 🧍 `people.js`, `men.js` | The people and how they move |
 | 🧪 `rules.test.js` | `node rules.test.js` plays 9,000 matches to check that no colour has an advantage |
