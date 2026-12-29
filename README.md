@@ -29,7 +29,7 @@ Lead System Engineer • Head of Department • Assistant Professor<br>
 
 <p align="center">
 <a href="https://github.com/TahirMansuri"><img src="https://img.shields.io/badge/GitHub-TahirMansuri-4a1a0e?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
-<a href="https://play.cricketmania.workers.dev"><img src="https://img.shields.io/badge/Also%20play-Cricket%20Mania-1f6f73?style=for-the-badge" alt="Also play Cricket Mania"></a>
+<a href="https://cricket-mania.pages.dev"><img src="https://img.shields.io/badge/Also%20play-Cricket%20Mania-1f6f73?style=for-the-badge" alt="Also play Cricket Mania"></a>
 <a href="https://github.com/TahirMansuri/shahada-ride"><img src="https://img.shields.io/badge/See%20also-Shahada%20Ride-c81e63?style=for-the-badge" alt="See also Shahada Ride"></a>
 </p>
 

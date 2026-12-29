@@ -1,5 +1,9 @@
 # बदलाव
 
+## README में Cricket Mania का नया पता (feature/13-cricket-link)
+
+- README का "Also play Cricket Mania" बटन अब https://cricket-mania.pages.dev पर जाता है
+
 ## Google Play की तैयारी, ऐप 1.1 (feature/12-play-store)
 
 - ऐप अब Android 16 (API 36) के नियमों पर बनता है; Back बटन Android 16 के नए तरीके से भी चलता है
