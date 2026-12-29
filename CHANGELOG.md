@@ -1,5 +1,10 @@
 # बदलाव
 
+## वेबसाइट की तैयारी (feature/10-web-live)
+
+- Cloudflare के लिए `wrangler.jsonc` और `.assetsignore`
+- WhatsApp पर लिंक भेजने पर तस्वीर वाला प्रीव्यू
+
 ## Android ऐप 1.0 (feature/09-android-app)
 
 - लूडो और चौपाट अब Android ऐप में भी, बिना इंटरनेट के; अपना आइकन (पासा और हरी गोटी)

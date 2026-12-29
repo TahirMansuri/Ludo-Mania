@@ -20,3 +20,5 @@ android/build/
 *.py
 !android/make_icon.py
 cp/
+!preview.jpg
+.wrangler/
