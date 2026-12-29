@@ -23,3 +23,4 @@ cp/
 !preview.jpg
 .wrangler/
 !android/aab.py
+!app/bundle.py

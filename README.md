@@ -120,7 +120,7 @@ Go round the outside, then round the inside, and finish on the × in the middle.
 <a name="run"></a>
 <p align="center"><img src="docs/h-run.png" alt="Run it yourself" height="82"></p>
 
-**📱 Android app:** [download the APK](https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk) and open it on a phone with Android 7 or newer. It works without internet.
+**📱 Android app:** [download the APK](https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk) and open it on a phone with Android 7 or newer. It works without internet, and fetches newer versions of the game from the website by itself.
 
 To run the code there is no install and no build. Start any small web server in the folder:
 

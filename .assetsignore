@@ -13,3 +13,4 @@ fonts.css
 *.test.js
 __pycache__
 cp
+app/*.py
