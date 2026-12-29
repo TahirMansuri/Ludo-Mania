@@ -11,3 +11,12 @@ snd.py
 !docs/*.png
 fr/
 docs[23].py
+android/build/
+*.jks
+*.apk
+*.idsig
+!android/res/**/*.png
+!android/store/*.png
+*.py
+!android/make_icon.py
+cp/

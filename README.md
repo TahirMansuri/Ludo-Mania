@@ -6,6 +6,8 @@
 
 <p align="center"><b>Village ludo and chaupat in 3D, right in your browser.</b><br>Pull up a stool, roll the dice in a brass plate, and mind Ganpat Kaka's jokes.</p>
 
+<p align="center"><a href="https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk"><img src="https://img.shields.io/badge/ANDROID%20APP-Download%20APK-2a8f43?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app"></a></p>
+
 <p align="center">
 <img src="https://img.shields.io/badge/3D-Three.js-c8321f?style=for-the-badge&logo=threedotjs&logoColor=white" alt="3D with Three.js">
 <img src="https://img.shields.io/badge/JavaScript-no%20build%20step-f0ad12?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript, no build step">
@@ -118,7 +120,9 @@ Go round the outside, then round the inside, and finish on the × in the middle.
 <a name="run"></a>
 <p align="center"><img src="docs/h-run.png" alt="Run it yourself" height="82"></p>
 
-No install and no build. Start any small web server in the folder:
+**📱 Android app:** [download the APK](https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk) and open it on a phone with Android 7 or newer. It works without internet.
+
+To run the code there is no install and no build. Start any small web server in the folder:
 
 ```bash
 git clone https://github.com/TahirMansuri/Ludo-Mania.git
