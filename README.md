@@ -6,7 +6,7 @@
 
 <p align="center"><b>Village ludo and chaupat in 3D, right in your browser.</b><br>Pull up a stool, roll the dice in a brass plate, and mind Ganpat Kaka's jokes.</p>
 
-<p align="center"><a href="https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk"><img src="https://img.shields.io/badge/ANDROID%20APP-Download%20APK-2a8f43?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app"></a></p>
+<p align="center"><a href="https://ludo-mania.pages.dev"><img src="https://img.shields.io/badge/PLAY-in%20your%20browser-c8321f?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Play in your browser"></a> <a href="https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk"><img src="https://img.shields.io/badge/ANDROID%20APP-Download%20APK-2a8f43?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app"></a></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/3D-Three.js-c8321f?style=for-the-badge&logo=threedotjs&logoColor=white" alt="3D with Three.js">

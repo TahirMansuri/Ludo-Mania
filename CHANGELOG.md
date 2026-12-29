@@ -1,5 +1,9 @@
 # बदलाव
 
+## वेबसाइट का नया पता (feature/11-link-preview)
+
+- गेम अब https://ludo-mania.pages.dev पर है; लिंक के प्रीव्यू और README में यही पता
+
 ## वेबसाइट की तैयारी (feature/10-web-live)
 
 - Cloudflare के लिए `wrangler.jsonc` और `.assetsignore`
