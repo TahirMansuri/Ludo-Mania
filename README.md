@@ -4,7 +4,7 @@
 
 <h3 align="center">🎲 आओ बैठो! जो हारेगा, वो चाय बनाएगा! ☕</h3>
 
-<p align="center"><b>Village ludo and chaupat in 3D, right in your browser.</b><br>Pull up a stool, roll the dice in a brass plate, and mind Ganpat Kaka's jokes.</p>
+<p align="center"><b>Village ludo, chaupat and snakes &amp; ladders in 3D, right in your browser.</b><br>Pull up a stool, roll the dice in a brass plate, and mind Ganpat Kaka's jokes.</p>
 
 <p align="center"><a href="https://ludo-mania.pages.dev"><img src="https://img.shields.io/badge/PLAY-in%20your%20browser-c8321f?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Play in your browser"></a> <a href="https://github.com/TahirMansuri/Ludo-Mania/raw/apk/ludo-mania.apk"><img src="https://img.shields.io/badge/ANDROID%20APP-Download%20APK-2a8f43?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android app"></a></p>
 
@@ -15,7 +15,7 @@
 <img src="https://img.shields.io/badge/Languages-English%20•%20मराठी%20•%20हिंदी-2461c0?style=for-the-badge" alt="English, Marathi, Hindi">
 </p>
 
-<p align="center"><a href="#developer">👤 Developer</a> &nbsp;•&nbsp; <a href="#play">🎬 In action</a> &nbsp;•&nbsp; <a href="#features">✨ Features</a> &nbsp;•&nbsp; <a href="#chaupat">🐚 Chaupat</a> &nbsp;•&nbsp; <a href="#rules">📜 Rules</a> &nbsp;•&nbsp; <a href="#run">🚀 Run it</a> &nbsp;•&nbsp; <a href="#code">🧩 Code</a></p>
+<p align="center"><a href="#developer">👤 Developer</a> &nbsp;•&nbsp; <a href="#play">🎬 In action</a> &nbsp;•&nbsp; <a href="#features">✨ Features</a> &nbsp;•&nbsp; <a href="#chaupat">🐚 Chaupat</a> &nbsp;•&nbsp; <a href="#mokshapat">🐍 Snakes &amp; ladders</a> &nbsp;•&nbsp; <a href="#rules">📜 Rules</a> &nbsp;•&nbsp; <a href="#run">🚀 Run it</a> &nbsp;•&nbsp; <a href="#code">🧩 Code</a></p>
 
 <a name="developer"></a>
 <p align="center"><img src="docs/h-dev.png" alt="The developer" height="82"></p>
@@ -88,6 +88,13 @@ Send a neighbour's token back home...
 <img src="docs/chaupat-night.jpg" alt="Chaupat by lantern light at Diwali" width="31%">
 </p>
 
+<a name="mokshapat"></a>
+<h2 align="center">🐍 Snakes and ladders, the Mokshapat way</h2>
+
+India's own old board game: a good deed is a ladder, a bad deed is a snake. Plant a tree and climb; stay on the phone all night and slide back down. Everyone starts at Birth, square 1, and the first to reach Moksha, square 100, wins. A six gives another roll, three sixes in a row lose the turn, and the last throw must be exact.
+
+<p align="center"><img src="docs/sidi-play.jpg" alt="A painted board of a hundred squares with seven snakes and seven ladders, a token climbing and a token sliding down" width="64%"></p>
+
 | 🐚 Open shells | 1 | 2 | 3 | 4 | none |
 |---|---|---|---|---|---|
 | **You move** | 1 | 2 | 3 | 4, throw again | **8**, throw again |
@@ -142,6 +149,8 @@ Then open **http://localhost:8000** 🎉
 |---|---|
 | 📏 `rules.js` | The rules of ludo and how the computer thinks |
 | 🐚 `chaupat.js` | The same for chaupat |
+| 🐍 `sidi.js` | The same for snakes and ladders |
+| 🪜 `mokshapat.js` | Its board, snakes and ladders |
 | 🎮 `game.js` | Board, tokens, dice, camera, turns and sound |
 | 🌳 `village.js` | The courtyard and everything in it |
 | 🪔 `festival.js` | Festival decorations and their dates |

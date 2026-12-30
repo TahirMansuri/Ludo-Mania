@@ -25,6 +25,9 @@ const Icons = (() => {
     star: `<path d="M16 3l3.900 8.200 9 1.100-6.600 6.200 1.700 8.900-8-4.400-8 4.400 1.700-8.900L3.100 12.300l9-1.100z" fill="#ffc23a" ${o}/>`,
     exact: disc('#fffaf0', '<circle cx="16" cy="16" r="8.500" fill="#d9351f"/><circle cx="16" cy="16" r="5" fill="#fffaf0"/><circle cx="16" cy="16" r="2.300" fill="#d9351f"/>'),
     hope: die(6, 13, 18, .82, -12) + `<path d="M25 3l1.300 3.700L30 8l-3.700 1.300L25 13l-1.300-3.700L20 8l3.700-1.300z" fill="#ffe27a" stroke="${K}" stroke-width="1.200"/>`,
+    sidi: `<g stroke="${K}" stroke-linecap="round"><path d="M6 28L14 4M14 28L22 4" stroke-width="4.600"/><path d="M8.500 22h7M10.500 16h7M12.500 10h7" stroke-width="4.200"/></g><g stroke="#ffb84a" stroke-linecap="round"><path d="M6 28L14 4M14 28L22 4" stroke-width="2.200"/><path d="M8.500 22h7M10.500 16h7M12.500 10h7" stroke-width="2"/></g><path d="M26 8q-5 4 0 8t-1 8q-3 3-7 3" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M26 8q-5 4 0 8t-1 8q-3 3-7 3" fill="none" stroke="#37b152" stroke-width="3.800" stroke-linecap="round"/><ellipse cx="26" cy="6.500" rx="4" ry="3.400" fill="#37b152" stroke="${K}" stroke-width="1.700"/><circle cx="24.700" cy="5.800" r=".9" fill="#fff"/><circle cx="27.500" cy="5.800" r=".9" fill="#fff"/>`,
+    ladder: `<g stroke="${K}" stroke-linecap="round"><path d="M8 29L12 3M20 29L24 3" stroke-width="5.200"/><path d="M9.500 23h11.500M10.500 16h11.500M11.500 9h11.500" stroke-width="4.800"/></g><g stroke="#ffb84a" stroke-linecap="round"><path d="M8 29L12 3M20 29L24 3" stroke-width="2.600"/><path d="M9.500 23h11.500M10.500 16h11.500M11.500 9h11.500" stroke-width="2.200"/></g>`,
+    snake: `<path d="M22 9q-14 0-13 6t9 5 5 7q-5 3-16 1" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M22 9q-14 0-13 6t9 5 5 7q-5 3-16 1" fill="none" stroke="#37b152" stroke-width="4.400" stroke-linecap="round"/><ellipse cx="23.500" cy="8.500" rx="5.500" ry="4.700" fill="#37b152" ${o}/><circle cx="24.500" cy="7.300" r="1.500" fill="#fff"/><path d="M28.500 10l3 1" stroke="#ff3b24" stroke-width="1.600" stroke-linecap="round"/>`,
     cow: cow(8.500, 8.500, -12, .8) + cow(23, 8.500, 14, .8) + cow(8.500, 24, 12, .8, 0) + cow(23, 24, -10, .8), eight: disc('#a3341f', '<text x="16" y="22.500" font-size="19" font-weight="800" text-anchor="middle" fill="#ffd45c" font-family="Baloo 2,sans-serif">8</text>'),
     turn: `<path d="M5 25h12V8M9 13l8-8 8 8" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 25h12V7M10 12.500l7-7 7 7" fill="none" stroke="#ffb03a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
     safe: `<path d="M16 3l11 3.500V15c0 7-4.500 11.500-11 14C9.500 26.500 5 22 5 15V6.500z" fill="#2a9a48" ${o}/><path d="M11.500 11l9 9M20.500 11l-9 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
@@ -34,9 +37,9 @@ const Icons = (() => {
   };
   const svg = k => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${S[k]}</svg>`;
   // "कैसे खेलें" के हर नियम का आइकन, उसी क्रम में जिसमें lines.js के नियम हैं
-  const RULES = { ludo: ['six', 'loop', 'three6', 'star', 'exact', 'hope'], chaupat: ['cow', 'eight', 'loop', 'turn', 'safe', 'exact'] };
+  const RULES = { ludo: ['six', 'loop', 'three6', 'star', 'exact', 'hope'], chaupat: ['cow', 'eight', 'loop', 'turn', 'safe', 'exact'], sidi: ['six', 'ladder', 'snake', 'loop', 'exact', 'cup'] };
   // बोलने के हर मौके का इमोजी; एक से ज़्यादा हों तो कोई एक
-  const SAY = { lamp: '🏮', kite: '🪁', holi: '🎨', eid: '🌙', ganpati: '🙏', diwali: '🪔', start: '☕😄', six: '😎🤩', sixo: '😲🤨', three: '😱', out: '🏃', cut: '😜😂', ouch: '😭😡', cuto: '😮', home: '🏠🥳', homeo: '👏', none: '😑😒', win: '🏆🥳', wino: '👏', slow: '⏰🥱' };
+  const SAY = { lamp: '🏮', kite: '🪁', holi: '🎨', eid: '🌙', ganpati: '🙏', diwali: '🪔', start: '☕😄', six: '😎🤩', sixo: '😲🤨', three: '😱', out: '🏃', cut: '😜😂', ouch: '😭😡', cuto: '😮', home: '🏠🥳', homeo: '👏', none: '😑😒', win: '🏆🥳', wino: '👏', slow: '⏰🥱', ladder: '🤩🥳', laddero: '👏😮', snake: '😭🥴', snakeo: '😂🐍' };
   const pick = k => { const a = [...(SAY[k] || '')]; return a.length ? a[Math.random() * a.length | 0] : ''; };
   return { svg, pawn: c => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${pawn(16, 16, c, 1.05)}</svg>`, RULES, pick, MEDAL: ['', '🥇', '🥈', '🥉', '🎖️'] };
 })();
