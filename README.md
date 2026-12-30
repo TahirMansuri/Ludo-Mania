@@ -93,7 +93,7 @@ Send a neighbour's token back home...
 
 India's own old board game: a good deed is a ladder, a bad deed is a snake. Plant a tree and climb; stay on the phone all night and slide back down. Everyone starts at Birth, square 1, and the first to reach Moksha, square 100, wins. A six gives another roll, three sixes in a row lose the turn, and the last throw must be exact.
 
-<p align="center"><img src="docs/sidi-play.jpg" alt="A painted board of a hundred squares with ten snakes and six ladders, a snake rearing up to bite" width="64%"></p>
+<p align="center"><img src="docs/sidi-play.jpg" alt="An inlaid wooden board of a hundred squares with ten snakes and six ladders, a token sliding down a snake" width="64%"></p>
 
 | 🐚 Open shells | 1 | 2 | 3 | 4 | none |
 |---|---|---|---|---|---|
@@ -150,8 +150,7 @@ Then open **http://localhost:8000** 🎉
 | 📏 `rules.js` | The rules of ludo and how the computer thinks |
 | 🐚 `chaupat.js` | The same for chaupat |
 | 🐍 `sidi.js` | The same for snakes and ladders |
-| 🪜 `mokshapat.js` | Its board and ladders |
-| 🐍 `snakes.js` | Its snakes: scales, patterns and heads |
+| 🪜 `mokshapat.js` | Its board; the snakes and ladders printed on it come from `tools/sidi_art.py` |
 | 🎮 `game.js` | Board, tokens, dice, camera, turns and sound |
 | 🌳 `village.js` | The courtyard and everything in it |
 | 🪔 `festival.js` | Festival decorations and their dates |
