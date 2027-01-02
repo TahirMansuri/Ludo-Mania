@@ -148,6 +148,8 @@ Then open **http://localhost:8000** 🎉
 | File | What it holds |
 |---|---|
 | 📏 `rules.js` | The rules of ludo and how the computer thinks |
+| 🌐 `net.js` | Online play: joining with a code, reconnecting, messages |
+| ☁️ `server/` | The online room, a separate Cloudflare Worker named `ludo-room` (Root directory: `server`) |
 | 🐚 `chaupat.js` | The same for chaupat |
 | 🐍 `sidi.js` | The same for snakes and ladders |
 | 🪜 `mokshapat.js` | Its board; the snakes and ladders printed on it come from `tools/sidi_art.py` |

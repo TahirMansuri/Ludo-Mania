@@ -1,6 +1,7 @@
 package com.tahirmansuri.ludomania;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -146,6 +147,14 @@ public class MainActivity extends Activity {
     return "application/octet-stream";
   }
 
+  /** Opens the share sheet of the phone with the invitation to an online match. */
+  private void share(final String text) {
+    if (text == null || text.length() > 400) return;
+    runOnUiThread(new Runnable() { @Override public void run() {
+      try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)); } catch (Exception e) { /* nothing on this phone can share */ }
+    } });
+  }
+
   private class Client extends WebViewClient {
     @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
       Uri u = r.getUrl();
@@ -157,6 +166,7 @@ public class MainActivity extends Activity {
           runOnUiThread(new Runnable() { @Override public void run() { look(); } });
           return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(version().getBytes("UTF-8")));
         }
+        if (path.equals("share")) { share(u.getQueryParameter("t")); return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream("ok".getBytes("UTF-8"))); }
         return new WebResourceResponse(type(path), path.endsWith(".js") || path.endsWith(".html") ? "utf-8" : null, 200, "OK", Collections.singletonMap("Cache-Control", "no-store"), up.open(path));
       } catch (IOException e) {
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", null, new ByteArrayInputStream(new byte[0]));
