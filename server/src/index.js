@@ -40,7 +40,7 @@ export class Room extends DurableObject {
   send(w, o) { try { w.send(JSON.stringify(o)); } catch { } }
   tell(o, not) { for (const w of this.live(not)) this.send(w, o); }
   // कौन-कौन जुड़ा है; हर फ़ोन को उसका अपना नंबर
-  who(room, not) { const up = new Set(this.live(not).map(w => this.key(w))); return { names: room.names, cols: room.cols, on: room.keys.map(k => up.has(k)), gone: room.keys.map((k, i) => !!room.gone[i]), play: room.play, game: room.game }; }
+  who(room, not) { const up = new Set(this.live(not).filter(w => !w.deserializeAttachment()?.away).map(w => this.key(w))); return { names: room.names, cols: room.cols, on: room.keys.map(k => up.has(k)), gone: room.keys.map((k, i) => !!room.gone[i]), play: room.play, game: room.game }; }
   async roll(room, t, not, fresh, snap) { const a = this.who(room, not); for (const w of this.live(not)) { const you = room.keys.indexOf(this.key(w)); if (you >= 0) this.send(w, { t, you, ...a, snap: fresh === true || this.key(w) === fresh ? snap : null }); } }
 
   async fetch(req) {
@@ -77,6 +77,8 @@ export class Room extends DurableObject {
       const snap = await this.db.get('snap'); if (!snap || m.n !== snap.n + 1 || !m.g || (m.k !== 'roll' && m.k !== 'move')) return this.send(ws, { t: 'sync', snap });
       snap.n = m.n; snap.r = String(m.r || '').slice(0, 5); snap.g = m.g; await this.db.put('snap', snap);
       this.send(ws, { t: 'ok', n: m.n }); this.tell({ t: 'act', n: m.n, k: m.k, v: m.v | 0, r: snap.r, g: m.g, from: me }, ws);
+    } else if (m.t === 'away') {   // फ़ोन पर कॉल आई या ऐप पीछे गई: जुड़ा है, पर खेल नहीं रहा
+      const v = !!m.v && room.play; if (!!at.away === v && v) return; at.away = v; ws.serializeAttachment(at); if (v) this.tell({ t: 'off', who: me }, ws); else await this.roll(room, 'hi', null, at.key, await this.db.get('snap') || null);
     } else if (m.t === 'say') this.tell({ t: 'say', i: m.i | 0, from: me }, ws);
     else if (m.t === 'start' && !room.play) { if (this.who(room).on.indexOf(true) === me) await this.start(room); }
     else if (m.t === 'col' && !room.play) { if ([0, 1, 2, 3].includes(m.v) && !room.cols.includes(m.v)) { room.cols[me] = m.v; await this.db.put('room', room); } await this.roll(room, 'hi'); }   // रंग: जो पहले ले उसका

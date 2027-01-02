@@ -22,7 +22,7 @@ const Net = (() => {
   N.send = m => { if (ws && ws.readyState === 1) { ws.send(JSON.stringify(m)); return true; } return false; };
   N.stop = quiet => { if (N.on && !quiet) N.send({ t: 'bye' }); N.on = false; store(null); const w = ws; if (w && !quiet) { ws = null; w.onclose = w.onmessage = null; clearInterval(beat); clearTimeout(timer); setTimeout(() => { try { w.close(); } catch (e) { } }, 400); N.up = false; } else drop(); };
   N.touch = () => { const o = store(); if (o) store({ ...o, t: Date.now() }); };
-  N.old = () => { const o = store(); return o && Date.now() - o.t < 20 * 60e3 && /^\d{4}$/.test(o.code) ? o : null; };
+  N.old = () => { const o = store(); return o && Date.now() - o.t < 45 * 60e3 && /^\d{4}$/.test(o.code) ? o : null; };
   N.kick = () => { if (N.on && (!ws || ws.readyState > 1)) link(); }; addEventListener('online', N.kick); document.addEventListener('visibilitychange', () => { if (!document.hidden) N.kick(); });
   return N;
 })();
