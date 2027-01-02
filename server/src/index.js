@@ -19,7 +19,7 @@ export default {
     if (req.headers.get('upgrade') !== 'websocket') return json({ error: 'ws' }, 426);
     if (q.get('new')) {
       const b = new Uint32Array(12); crypto.getRandomValues(b); q.delete('code');
-      for (const n of b) { const c = String(1000 + n % 9000); if (await env.ROOM.getByName(c).claim(q.get('game'), +q.get('col'))) { q.set('code', c); break; } }
+      for (const n of b) { const c = String(1000 + n % 9000); if (await env.ROOM.getByName(c).claim(q.get('game'))) { q.set('code', c); break; } }
       if (!q.get('code')) return json({ error: 'busy' }, 503);
     }
     const code = q.get('code') || ''; if (!/^\d{4}$/.test(code)) return json({ error: 'code' }, 400);
@@ -30,9 +30,9 @@ export default {
 export class Room extends DurableObject {
   constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); }
   get db() { return this.ctx.storage; }
-  async claim(game, col) {
+  async claim(game) {
     if (await this.db.get('room')) return false;
-    await this.db.put('room', { keys: [], names: [], gone: [], want: [], play: false, first: -1, game: GAMES.includes(game) ? game : 'ludo', col: [0, 1, 2, 3].includes(col) ? col : 0 });
+    await this.db.put('room', { keys: [], names: [], cols: [], gone: [], want: [], play: false, first: -1, game: GAMES.includes(game) ? game : 'ludo' });
     await this.db.setAlarm(Date.now() + WAIT); return true;
   }
   live(not) { return this.ctx.getWebSockets().filter(w => w !== not && w.readyState === 1); }
@@ -40,7 +40,7 @@ export class Room extends DurableObject {
   send(w, o) { try { w.send(JSON.stringify(o)); } catch { } }
   tell(o, not) { for (const w of this.live(not)) this.send(w, o); }
   // कौन-कौन जुड़ा है; हर फ़ोन को उसका अपना नंबर
-  who(room, not) { const up = new Set(this.live(not).map(w => this.key(w))); return { names: room.names, on: room.keys.map(k => up.has(k)), gone: room.keys.map((k, i) => !!room.gone[i]), play: room.play, game: room.game }; }
+  who(room, not) { const up = new Set(this.live(not).map(w => this.key(w))); return { names: room.names, cols: room.cols, on: room.keys.map(k => up.has(k)), gone: room.keys.map((k, i) => !!room.gone[i]), play: room.play, game: room.game }; }
   async roll(room, t, not, fresh, snap) { const a = this.who(room, not); for (const w of this.live(not)) { const you = room.keys.indexOf(this.key(w)); if (you >= 0) this.send(w, { t, you, ...a, snap: fresh === true || this.key(w) === fresh ? snap : null }); } }
 
   async fetch(req) {
@@ -48,7 +48,7 @@ export class Room extends DurableObject {
     const no = why => { b.accept(); b.send(JSON.stringify({ t: 'no', why })); b.close(4000, why); return new Response(null, { status: 101, webSocket: a }); };
     if (!room) return no('gone'); if (key.length < 8) return no('key');
     let me = room.keys.indexOf(key);
-    if (me < 0) { if (room.play) return no('busy'); if (room.keys.length >= SEATS) return no('full'); me = room.keys.push(key) - 1; }
+    if (me < 0) { if (room.play) return no('busy'); if (room.keys.length >= SEATS) return no('full'); me = room.keys.push(key) - 1; const c = +q.get('col'), free = [0, 1, 2, 3].filter(x => !room.cols.includes(x)); room.cols[me] = free.includes(c) ? c : free[0]; }
     room.names[me] = name; room.gone[me] = 0; await this.db.put('room', room);
     await this.db.deleteAlarm(); if (!room.play) await this.db.setAlarm(Date.now() + WAIT);
     for (const w of this.ctx.getWebSockets(key)) try { w.close(4001, 'again'); } catch { }
@@ -61,9 +61,9 @@ export class Room extends DurableObject {
   // जो जुड़े हैं उन्हीं के साथ खेल शुरू; पहली बारी पहली बार चिट से, फिर अगले खिलाड़ी की
   async start(room, not) {
     const up = new Set(this.live(not).map(w => this.key(w))), keep = room.keys.map((k, i) => i).filter(i => up.has(room.keys[i])); if (keep.length < 2) return;
-    room.keys = keep.map(i => room.keys[i]); room.names = keep.map(i => room.names[i]); room.gone = keep.map(() => 0); room.want = []; room.play = true;
+    room.keys = keep.map(i => room.keys[i]); room.names = keep.map(i => room.names[i]); room.cols = keep.map(i => room.cols[i]); room.gone = keep.map(() => 0); room.want = []; room.play = true;
     room.first = room.first < 0 ? crypto.getRandomValues(new Uint8Array(1))[0] % keep.length : (room.first + 1) % keep.length;
-    const snap = { n: 0, r: '', g: null, game: room.game, col: room.col, first: room.first };
+    const snap = { n: 0, r: '', g: null, game: room.game, cols: room.cols, first: room.first };
     await this.db.put({ room, snap }); await this.db.deleteAlarm(); await this.roll(room, 'start', not, true, snap);
   }
   async ready(room, not) { const L = this.live(not); if (room.play && room.want.length && L.length > 1 && L.every(w => room.want.includes(this.key(w)))) { await this.start(room, not); return true; } return false; }
@@ -79,9 +79,10 @@ export class Room extends DurableObject {
       this.send(ws, { t: 'ok', n: m.n }); this.tell({ t: 'act', n: m.n, k: m.k, v: m.v | 0, r: snap.r, g: m.g, from: me }, ws);
     } else if (m.t === 'say') this.tell({ t: 'say', i: m.i | 0, from: me }, ws);
     else if (m.t === 'start' && !room.play) { if (this.who(room).on.indexOf(true) === me) await this.start(room); }
+    else if (m.t === 'col' && !room.play) { if ([0, 1, 2, 3].includes(m.v) && !room.cols.includes(m.v)) { room.cols[me] = m.v; await this.db.put('room', room); } await this.roll(room, 'hi'); }   // रंग: जो पहले ले उसका
     else if (m.t === 'again' && room.play) { if (!room.want.includes(at.key)) room.want.push(at.key); await this.db.put('room', room); if (!await this.ready(room)) this.tell({ t: 'again', from: me }, ws); }
     else if (m.t === 'bye') {
-      if (room.play) { room.gone[me] = 1; await this.db.put('room', room); this.tell({ t: 'gone', who: me }, ws); } else { room.keys.splice(me, 1); room.names.splice(me, 1); room.gone.splice(me, 1); await this.db.put('room', room); await this.roll(room, 'hi', ws); }
+      if (room.play) { room.gone[me] = 1; await this.db.put('room', room); this.tell({ t: 'gone', who: me }, ws); } else { room.keys.splice(me, 1); room.names.splice(me, 1); room.cols.splice(me, 1); room.gone.splice(me, 1); await this.db.put('room', room); await this.roll(room, 'hi', ws); }
       try { ws.close(4003, 'bye'); } catch { }
       if (!this.live(ws).length && room.keys.every((k, i) => room.gone[i])) { await this.db.deleteAlarm(); await this.db.deleteAll(); }
     }
