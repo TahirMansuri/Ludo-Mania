@@ -2,7 +2,7 @@
    यहाँ सिर्फ़ जुड़ना, टूटने पर फिर जुड़ना और संदेश भेजना है। खेल में उनका इस्तेमाल game.js करता है। सर्वर server/ में है।
    कोड भी इसी रास्ते (WebSocket) से मिलता है: ऐप के अंदर बाहर की दूसरी कोई माँग नहीं जाती। */
 const Net = (() => {
-  const WS = window.LUDO_SERVER || 'wss://ludo-room.cricketmania.workers.dev', N = { on: false, up: false, code: '', me: 0, names: [], live: [], gone: [], game: '', hear: () => { } };
+  const WS = window.LUDO_SERVER || 'wss://ludo-room.cricketmania.workers.dev', N = { WS, on: false, up: false, code: '', me: 0, names: [], live: [], gone: [], game: '', hear: () => { } };
   let ws = null, tries = 0, timer = 0, beat = 0, pong = 0, key = '', name = '', fresh = null;
   const store = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem('ludo-room')); v ? localStorage.setItem('ludo-room', JSON.stringify(v)) : localStorage.removeItem('ludo-room'); } catch (e) { return null; } };
   const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 30);

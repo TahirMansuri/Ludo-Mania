@@ -2,8 +2,11 @@
    दो से चार फ़ोन एक कोड से जुड़ते हैं। नियम फ़ोन में चलते हैं; यहाँ सिर्फ़ तीन काम हैं:
    चालों को एक ही क्रम में रखना (एक नंबर की दो चालें आएँ तो पहली मानी जाती है), आख़िरी स्थिति याद रखना, और सबको बताना।
    WS /ws?new=1&game=ludo&col=0&key=<फ़ोन की अपनी चाबी>&name=<नाम>   नया कमरा
+   WS /me?name=tahir_07                                               यूज़रनेम और दोस्त (user.js)
    WS /ws?code=1234&key=..&name=..                                    कमरे में आना या लौटना */
 import { DurableObject } from 'cloudflare:workers';
+import { User, okName } from './user.js';
+export { User };
 const WAIT = 15 * 60e3, IDLE = 20 * 60e3, MAX = 4000, SEATS = 4, GAMES = ['ludo', 'chaupat', 'sidi'];
 const json = (o, status = 200) => Response.json(o, { status, headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
 const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 12);
@@ -11,6 +14,7 @@ const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f<>\u200b-\u200f\
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), q = u.searchParams;
+    if (u.pathname === '/me') { const n = q.get('name') || ''; if (req.headers.get('upgrade') !== 'websocket') return json({ error: 'ws' }, 426); if (!okName(n)) return json({ error: 'name' }, 400); return env.USER.getByName(n).fetch(req); }
     if (u.pathname !== '/ws') return json({ ok: 'Ludo Mania' }, u.pathname === '/' ? 200 : 404);
     if (req.headers.get('upgrade') !== 'websocket') return json({ error: 'ws' }, 426);
     if (q.get('new')) {

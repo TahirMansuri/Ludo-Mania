@@ -3,6 +3,6 @@
   "name": "ludo-room",
   "main": "src/index.js",
   "compatibility_date": "2026-10-01",
-  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "USER", "class_name": "User" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["User"] }]
 }
