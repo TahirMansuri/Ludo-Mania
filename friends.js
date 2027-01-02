@@ -4,6 +4,7 @@
 const Pals = (() => {
   const P = { name: '', key: '', up: false, list: [], inn: [], out: [], no: [], hear: () => { } }, ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let ws = null, tries = 0, timer = 0, beat = 0, pong = 0, make = false, fresh = false, st = 1;
+  Object.defineProperty(P, 'ok', { get: () => !!P.name && !fresh });
   try { const o = JSON.parse(localStorage.getItem('ludo-me')); if (o && o.name && o.key) { P.name = o.name; P.key = o.key; } } catch (e) { }
   const store = () => { try { P.name ? localStorage.setItem('ludo-me', JSON.stringify({ name: P.name, key: P.key })) : localStorage.removeItem('ludo-me'); } catch (e) { } };
   function drop() { clearInterval(beat); clearTimeout(timer); if (ws) { const w = ws; ws = null; w.onopen = w.onclose = w.onmessage = w.onerror = null; try { w.close(); } catch (e) { } } P.up = false; }
